@@ -796,6 +796,15 @@ a:hover {
   margin-bottom: 16px;
 }
 
+.payment-notice {
+  background: #eef7f8;
+  border: 1px solid #b5dfe5;
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
 /* Auth cards */
 .auth-card {
   max-width: 460px;
@@ -836,6 +845,26 @@ a:hover {
   font-weight: 700;
   font-size: 0.78rem;
   text-transform: uppercase;
+}
+
+.status-pill.payment-paid {
+  background: #e6f4ea;
+  color: var(--success-green);
+}
+
+.status-pill.payment-unpaid {
+  background: #fef3d6;
+  color: #8a5a00;
+}
+
+.status-pill.payment-failed {
+  background: #fce8e6;
+  color: var(--deal-red);
+}
+
+.status-pill.payment-refunded {
+  background: #eceff1;
+  color: #455a64;
 }
 
 /* Empty state */

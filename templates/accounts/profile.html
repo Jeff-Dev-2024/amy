@@ -19,7 +19,10 @@
         <span><strong>Order #{{ order.id }}</strong></span>
         <span>Placed {{ order.created_at|date:"M j, Y" }}</span>
         <span>Total: <strong>${{ order.total_amount }}</strong></span>
-        <span class="status-pill">{{ order.get_status_display }}</span>
+        <span>
+          <span class="status-pill">{{ order.get_status_display }}</span>
+          <span class="status-pill payment-{{ order.payment_status }}">{{ order.get_payment_status_display }}</span>
+        </span>
       </div>
       <div class="order-card-body">
         {% for item in order.items.all %}
@@ -28,6 +31,20 @@
             <span>${{ item.line_total }}</span>
           </div>
         {% endfor %}
+        {% if order.shipping_cost > 0 %}
+          <div class="summary-line" style="color: var(--text-muted); font-size: 0.9rem;">
+            <span>Shipping</span>
+            <span>${{ order.shipping_cost }}</span>
+          </div>
+        {% endif %}
+        {% if not order.is_paid %}
+          <form action="{% url 'cart:retry_payment' order.id %}" method="post" style="margin-top: 12px;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-accent" style="padding: 6px 14px; font-size: 0.85rem;">
+              Complete Payment (${{ order.total_amount }})
+            </button>
+          </form>
+        {% endif %}
       </div>
     </article>
   {% empty %}

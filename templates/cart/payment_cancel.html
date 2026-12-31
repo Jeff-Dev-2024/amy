@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment Canceled — Amy{% endblock %}
+
+{% block content %}
+<section class="panel" style="max-width: 680px; margin: 16px auto;">
+  <h1 style="margin-top: 0; color: var(--deal-red);">Payment was not completed</h1>
+  <p>
+    Your card has not been charged. Your items are still available in your cart if you'd like to
+    make changes or try again.
+  </p>
+
+  {% if order %}
+    <div class="order-card" style="margin-top: 18px;">
+      <div class="order-card-head">
+        <span><strong>Order #{{ order.id }}</strong></span>
+        <span>Total: <strong>${{ order.total_amount }}</strong></span>
+        <span class="status-pill payment-{{ order.payment_status }}">{{ order.get_payment_status_display }}</span>
+      </div>
+      <div class="order-card-body">
+        {% for item in order.items.all %}
+          <div class="summary-line">
+            <span>{{ item.quantity }} x <a href="{{ item.product.get_absolute_url }}">{{ item.product.title }}</a></span>
+            <strong>${{ item.line_total }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+    {% if order and not order.is_paid %}
+      <form action="{% url 'cart:retry_payment' order.id %}" method="post" style="margin: 0;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-accent">Retry Payment (${{ order.total_amount }})</button>
+      </form>
+    {% endif %}
+    <a href="{% url 'cart:detail' %}" class="btn btn-primary">Return to Cart</a>
+    <a href="{% url 'store:home' %}" class="btn btn-secondary">Continue Shopping</a>
+  </div>
+</section>
+{% endblock %}

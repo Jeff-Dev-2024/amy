@@ -7,10 +7,18 @@
 
 <div class="two-col-layout">
   <section class="panel">
-    <div class="demo-notice">
-      <strong>Demo Checkout Skeleton:</strong> No real payment is collected. Placing an order creates an
-      <code>Order</code> record in SQLite and updates product inventory.
-    </div>
+    {% if stripe_ready %}
+      <div class="payment-notice">
+        <strong>Secure Payment via Stripe Checkout:</strong> After entering your shipping details,
+        you'll be redirected to Stripe to complete your payment.
+      </div>
+    {% else %}
+      <div class="demo-notice">
+        <strong>Stripe Test Mode Setup Required:</strong> Export <code>STRIPE_SECRET_KEY</code>
+        (and optionally <code>STRIPE_WEBHOOK_SECRET</code>) before submitting payment. See
+        <code>.env.example</code> or <code>README.md</code> for setup instructions.
+      </div>
+    {% endif %}
 
     <h2 style="margin-top: 0; font-size: 1.2rem;">Shipping Information</h2>
     <form method="post">
@@ -52,7 +60,7 @@
         {% for error in form.postal_code.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
       </div>
 
-      <button type="submit" class="btn btn-accent">Place Demo Order (${{ total }})</button>
+      <button type="submit" class="btn btn-accent">Continue to Payment (${{ total }})</button>
       <a href="{% url 'cart:detail' %}" class="btn btn-secondary" style="margin-left: 8px;">Back to Cart</a>
     </form>
   </section>
