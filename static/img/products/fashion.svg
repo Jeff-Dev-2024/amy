@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7eef8"/>
+      <stop offset="100%" stop-color="#ead4ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="148" r="92" fill="#4a1d52" opacity="0.06"/>
+  <path d="M150 112 L176 92 H224 L250 112 L274 134 L252 158 L234 142 V206 H166 V142 L148 158 L126 134 Z" fill="#2f243a"/>
+  <path d="M180 92 A20 20 0 0 0 220 92" fill="none" stroke="#ffa41c" stroke-width="6"/>
+  <text x="200" y="256" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#3a2342" letter-spacing="1.5">FASHION</text>
+</svg>

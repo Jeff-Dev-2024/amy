@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e8f6f8"/>
+      <stop offset="100%" stop-color="#c6e8ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="148" r="92" fill="#0e4f5c" opacity="0.06"/>
+  <circle cx="200" cy="148" r="56" fill="#0e4f5c"/>
+  <path d="M148 134 Q200 162 252 134" fill="none" stroke="#ffa41c" stroke-width="8" stroke-linecap="round"/>
+  <path d="M158 176 Q200 152 242 176" fill="none" stroke="#e8f6f8" stroke-width="6" stroke-linecap="round"/>
+  <line x1="200" y1="92" x2="200" y2="204" stroke="#e8f6f8" stroke-width="5" opacity="0.7"/>
+  <text x="200" y="256" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#0e4f5c" letter-spacing="1.5">SPORTS &amp; OUTDOORS</text>
+</svg>

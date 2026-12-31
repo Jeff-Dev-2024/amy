@@ -1,0 +1,102 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Amy — Online Shopping{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="header-main">
+      <a href="{% url 'store:home' %}" class="brand-logo" aria-label="Amy home">
+        <span class="brand-name">amy</span>
+        <span class="brand-smile" aria-hidden="true"></span>
+      </a>
+
+      <form action="{% url 'store:product_list' %}" method="get" class="search-form" role="search">
+        <select name="category" class="search-category" aria-label="Filter by category">
+          <option value="">All</option>
+          {% for cat in nav_categories %}
+            <option value="{{ cat.slug }}" {% if current_category and current_category.slug == cat.slug %}selected{% elif request.GET.category == cat.slug %}selected{% endif %}>
+              {{ cat.name }}
+            </option>
+          {% endfor %}
+        </select>
+        <input
+          type="search"
+          name="q"
+          class="search-input"
+          placeholder="Search Amy products..."
+          value="{% if query %}{{ query }}{% else %}{{ request.GET.q|default:'' }}{% endif %}"
+          aria-label="Search products"
+        >
+        <button type="submit" class="search-submit">Search</button>
+      </form>
+
+      <nav class="header-actions" aria-label="Account and cart">
+        {% if user.is_authenticated %}
+          <a href="{% url 'accounts:profile' %}" class="header-link">
+            <small>Hello, {{ user.first_name|default:user.username }}</small>
+            <strong>Account &amp; Orders</strong>
+          </a>
+          <form action="{% url 'accounts:logout' %}" method="post" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="logout-btn">Sign Out</button>
+          </form>
+        {% else %}
+          <a href="{% url 'accounts:login' %}" class="header-link">
+            <small>Hello, sign in</small>
+            <strong>Account &amp; Lists</strong>
+          </a>
+        {% endif %}
+
+        <a href="{% url 'cart:detail' %}" class="header-link cart-link">
+          <span class="cart-badge">{{ cart|length }}</span>
+          <strong>Cart</strong>
+        </a>
+      </nav>
+    </div>
+
+    <nav class="subnav" aria-label="Categories">
+      <div class="subnav-inner">
+        <a href="{% url 'store:product_list' %}">All Products</a>
+        {% for cat in nav_categories %}
+          <a href="{{ cat.get_absolute_url }}">{{ cat.name }}</a>
+        {% endfor %}
+        {% if user.is_staff %}
+          <a href="{% url 'admin:index' %}">Admin</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-content">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+          <li class="message {{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a href="#top">Back to top</a>
+    </div>
+    <div class="footer-inner">
+      <div><strong>amy</strong> — Django e-commerce starter skeleton</div>
+      <div class="footer-links">
+        <a href="{% url 'store:home' %}">Home</a>
+        <a href="{% url 'store:product_list' %}">Catalog</a>
+        <a href="{% url 'cart:detail' %}">Cart</a>
+        <a href="{% url 'admin:index' %}">Admin Panel</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

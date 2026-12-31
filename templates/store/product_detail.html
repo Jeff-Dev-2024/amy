@@ -1,0 +1,126 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.title }} — Amy{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="{% url 'store:home' %}">Home</a> &rsaquo;
+  <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a> &rsaquo;
+  <span>{{ product.title }}</span>
+</nav>
+
+<section class="panel product-detail-layout">
+  <div class="detail-image">
+    <img src="{% static product.image_static %}" alt="{{ product.title }}">
+  </div>
+
+  <div class="detail-info">
+    <a href="{{ product.category.get_absolute_url }}" class="product-cat">{{ product.category.name }}</a>
+    <h1>{{ product.title }}</h1>
+
+    <div class="product-rating">
+      {% if product.review_count %}
+        <span class="stars">&#9733; {{ product.average_rating }} / 5</span>
+        <span>{{ product.review_count }} customer review{{ product.review_count|pluralize }}</span>
+      {% else %}
+        <span>No customer reviews yet</span>
+      {% endif %}
+    </div>
+
+    <div class="price-row">
+      <span class="price-current" style="font-size: 1.8rem;">${{ product.price }}</span>
+      {% if product.original_price %}
+        <span class="price-original">${{ product.original_price }}</span>
+        <span class="deal-badge" style="position: static;">Save {{ product.discount_percent }}%</span>
+      {% endif %}
+    </div>
+
+    <p>{{ product.description }}</p>
+  </div>
+
+  <aside class="detail-buybox">
+    <div class="price-current">${{ product.price }}</div>
+    <p style="margin: 6px 0; font-size: 0.9rem;">
+      FREE shipping on orders $50+
+    </p>
+
+    {% if product.in_stock %}
+      <p class="stock-ok">In Stock ({{ product.stock }} available)</p>
+      <form action="{% url 'cart:add' product.id %}" method="post">
+        {% csrf_token %}
+        <div class="qty-row">
+          <label for="id_quantity"><strong>Qty:</strong></label>
+          <input
+            id="id_quantity"
+            type="number"
+            name="quantity"
+            value="1"
+            min="1"
+            max="{{ product.stock }}"
+            class="form-input qty-input"
+          >
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Add to Cart</button>
+      </form>
+    {% else %}
+      <p class="stock-out">Currently Out of Stock</p>
+    {% endif %}
+  </aside>
+</section>
+
+<section class="panel reviews-layout" style="margin-bottom: 24px;">
+  <div>
+    <h2 style="margin-top: 0;">Customer Reviews</h2>
+    {% for review in reviews %}
+      <article class="review-item">
+        <div class="review-meta">
+          <span class="stars">&#9733; {{ review.rating }}/5</span>
+          <strong>{{ review.user.first_name|default:review.user.username }}</strong>
+          &middot; {{ review.created_at|date:"M j, Y" }}
+        </div>
+        <strong>{{ review.title }}</strong>
+        <p style="margin: 6px 0 0;">{{ review.body }}</p>
+      </article>
+    {% empty %}
+      <p style="color: var(--text-muted);">No reviews yet. Be the first to share your thoughts!</p>
+    {% endfor %}
+  </div>
+
+  <div>
+    <h3 style="margin-top: 0;">{% if existing_review %}Update Your Review{% else %}Write a Review{% endif %}</h3>
+    {% if user.is_authenticated %}
+      <form method="post">
+        {% csrf_token %}
+        {% for field in review_form %}
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% for error in field.errors %}
+              <div class="form-error">{{ error }}</div>
+            {% endfor %}
+          </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-secondary">
+          {% if existing_review %}Save Changes{% else %}Submit Review{% endif %}
+        </button>
+      </form>
+    {% else %}
+      <p>Please <a href="{% url 'accounts:login' %}?next={{ request.path }}">sign in</a> to leave a product review.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% if related_products %}
+<section class="section-block">
+  <div class="section-header">
+    <h2>More in {{ product.category.name }}</h2>
+  </div>
+  <div class="grid-products">
+    {% for item in related_products %}
+      {% include 'store/includes/product_card.html' with product=item %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

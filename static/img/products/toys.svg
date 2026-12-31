@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0ec"/>
+      <stop offset="100%" stop-color="#fad5cc"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <circle cx="200" cy="148" r="92" fill="#8a2c17" opacity="0.06"/>
+  <rect x="138" y="132" width="124" height="72" rx="10" fill="#232f3e"/>
+  <rect x="156" y="114" width="32" height="20" rx="5" fill="#ffa41c"/>
+  <rect x="212" y="114" width="32" height="20" rx="5" fill="#e65a3a"/>
+  <circle cx="176" cy="168" r="12" fill="#e8f1fb" opacity="0.9"/>
+  <circle cx="224" cy="168" r="12" fill="#ffa41c" opacity="0.95"/>
+  <text x="200" y="256" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#7a2d1b" letter-spacing="1.5">TOYS &amp; GAMES</text>
+</svg>

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout — Amy{% endblock %}
+
+{% block content %}
+<h1 style="margin-top: 0;">Checkout</h1>
+
+<div class="two-col-layout">
+  <section class="panel">
+    <div class="demo-notice">
+      <strong>Demo Checkout Skeleton:</strong> No real payment is collected. Placing an order creates an
+      <code>Order</code> record in SQLite and updates product inventory.
+    </div>
+
+    <h2 style="margin-top: 0; font-size: 1.2rem;">Shipping Information</h2>
+    <form method="post">
+      {% csrf_token %}
+      <div class="form-group">
+        <label for="{{ form.full_name.id_for_label }}">Full name</label>
+        {{ form.full_name }}
+        {% for error in form.full_name.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email }}
+        {% for error in form.email.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+      </div>
+
+      <div class="form-group">
+        <label for="{{ form.address.id_for_label }}">Street address</label>
+        {{ form.address }}
+        {% for error in form.address.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+      </div>
+
+      <div class="form-grid-2">
+        <div class="form-group">
+          <label for="{{ form.city.id_for_label }}">City</label>
+          {{ form.city }}
+          {% for error in form.city.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+        </div>
+        <div class="form-group">
+          <label for="{{ form.state.id_for_label }}">State / Province</label>
+          {{ form.state }}
+          {% for error in form.state.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+        </div>
+      </div>
+
+      <div class="form-group" style="max-width: 220px;">
+        <label for="{{ form.postal_code.id_for_label }}">Postal code</label>
+        {{ form.postal_code }}
+        {% for error in form.postal_code.errors %}<div class="form-error">{{ error }}</div>{% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-accent">Place Demo Order (${{ total }})</button>
+      <a href="{% url 'cart:detail' %}" class="btn btn-secondary" style="margin-left: 8px;">Back to Cart</a>
+    </form>
+  </section>
+
+  <aside class="panel">
+    <h2 style="margin-top: 0; font-size: 1.2rem;">Order Items</h2>
+    {% for item in cart_items %}
+      <div class="summary-line">
+        <span>{{ item.quantity }} x {{ item.product.title|truncatechars:32 }}</span>
+        <strong>${{ item.total_price }}</strong>
+      </div>
+    {% endfor %}
+    <div class="summary-line" style="margin-top: 12px; border-top: 1px solid #e7e7e7; padding-top: 10px;">
+      <span>Subtotal:</span>
+      <span>${{ subtotal }}</span>
+    </div>
+    <div class="summary-line">
+      <span>Shipping:</span>
+      <span>{% if shipping == 0 %}FREE{% else %}${{ shipping }}{% endif %}</span>
+    </div>
+    <div class="summary-line summary-total">
+      <span>Order total:</span>
+      <span>${{ total }}</span>
+    </div>
+  </aside>
+</div>
+{% endblock %}

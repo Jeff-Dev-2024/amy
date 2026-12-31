@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Order #{{ order.id }} Confirmed — Amy{% endblock %}
+
+{% block content %}
+<section class="panel" style="max-width: 720px; margin: 16px auto;">
+  <h1 style="margin-top: 0; color: var(--success-green);">Order placed — thank you!</h1>
+  <p>
+    Your demo order <strong>#{{ order.id }}</strong> has been recorded and is currently
+    <span class="status-pill">{{ order.get_status_display }}</span>.
+  </p>
+
+  <p style="font-size: 0.94rem; color: var(--text-muted);">
+    Shipping to: {{ order.full_name }}, {{ order.address }}, {{ order.city }}, {{ order.state }} {{ order.postal_code }}
+  </p>
+
+  <div class="order-card" style="margin-top: 18px;">
+    <div class="order-card-head">
+      <span><strong>Order #{{ order.id }}</strong></span>
+      <span>{{ order.created_at|date:"M j, Y, g:i a" }}</span>
+      <span><strong>Total: ${{ order.total_amount }}</strong></span>
+    </div>
+    <div class="order-card-body">
+      {% for item in order.items.all %}
+        <div class="summary-line">
+          <span>{{ item.quantity }} x <a href="{{ item.product.get_absolute_url }}">{{ item.product.title }}</a></span>
+          <strong>${{ item.line_total }}</strong>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+    <a href="{% url 'store:home' %}" class="btn btn-primary">Continue Shopping</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'accounts:profile' %}" class="btn btn-secondary">View Order History</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
